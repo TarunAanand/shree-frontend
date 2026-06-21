@@ -1,0 +1,119 @@
+  return (
+    <div className="flex flex-col min-h-screen bg-white">
+      <Header />
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-5xl sm:text-6xl font-bold mb-6 text-balance">
+            ShreeMobiles Product Showcase
+          </h1>
+          <p className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto text-balance">
+            Discover our curated collection of premium products from top brands. Shop with confidence and enjoy exceptional customer service.
+          </p>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-light transition-colors"
+          >
+            Shop Now
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+          <Link
+            href="/products"
+            className="ml-10 inline-flex items-center gap-2 bg-white text-primary font-bold px-8 py-4 rounded-lg hover:bg-light transition-colors"
+          >
+            Contact Us
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Featured Products Section */}
+
+
+      {/* <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-4xl font-bold text-tertiary mb-2">
+                Featured Products
+              </h2>
+              <p className="text-gray-600">
+                Check out some of our most popular items
+              </p>
+            </div>
+            <Link
+              href="/products"
+              className="text-primary hover:text-secondary font-semibold flex items-center gap-2 transition-colors"
+            >
+              View All
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+
+          {loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className="bg-light rounded-lg aspect-square animate-pulse"
+                />
+              ))}
+            </div>
+          ) : (
+            <>
+              {featuredProducts.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {featuredProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <p className="text-gray-500 text-lg">
+                    No products available. Please check back soon!
+                  </p>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section> */}
+
+      {/* Features Section */}
+      {/* <section className="bg-light py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'Fast Shipping',
+                description: 'Get your orders delivered quickly with our reliable shipping partners.',
+              },
+              {
+                title: 'Quality Guaranteed',
+                description: 'Every product is carefully selected and quality-checked before shipping.',
+              },
+              {
+                title: '24/7 Support',
+                description: 'Our customer service team is ready to help you anytime.',
+              },
+            ].map((feature, index) => (
+              <div key={index} className="text-center">
+                <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 border-4 border-primary">
+                  <span className="text-2xl font-bold text-primary">{index + 1}</span>
+                </div>
+                <h3 className="text-xl font-bold text-tertiary mb-2">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section> */}
+
+      <Footer />
+    </div>
+  );
