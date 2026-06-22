@@ -10,7 +10,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  // const imageSrc = product.images?.[0] || '/placeholder-product.jpg';
+
 
 
 

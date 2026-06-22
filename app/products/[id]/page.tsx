@@ -8,7 +8,7 @@ import { ArrowLeft, ShoppingCart } from "lucide-react";
 
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import { fetchProductById, normalizeProductImages, Product } from "@/lib/api";
+import { fetchProductById, Product } from "@/lib/api";
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -45,7 +45,7 @@ export default function ProductDetailPage() {
           return;
         }
 
-        const normalized = normalizeProductImages(data);
+        const normalized = data;
         console.log("[ProductDetail] Loaded product", {
           id: normalized.id,
           name: normalized.name,
@@ -70,6 +70,10 @@ export default function ProductDetailPage() {
   const images = product?.images?.length
     ? product.images
     : ["/placeholder.svg"];
+
+  console.log("images =", images);
+  console.log("type =", typeof images);
+  console.log("isArray =", Array.isArray(images));
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -178,14 +182,6 @@ export default function ProductDetailPage() {
                           : "border-gray-200"
                           }`}
                       >
-                        {/* <Image
-                          src={src}
-                          alt={`${product.name} ${index + 1}`}
-                          fill
-                          className="object-cover"
-                          sizes="80px" 
-                        /> */}
-
                         <img src={src} />
                       </button>
                     ))}

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import ProductCard from '@/components/product-card';
-import { fetchProducts, Product, normalizeProductImages } from '@/lib/api';
+// import { fetchProducts, Product, normalizeProductImages } from '@/lib/api';
+import { fetchProducts, Product } from '@/lib/api';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
@@ -15,7 +16,7 @@ export default function Home() {
   useEffect(() => {
     const loadProducts = async () => {
       const products = await fetchProducts();
-      setFeaturedProducts(products.slice(0, 6).map(normalizeProductImages));
+      setFeaturedProducts(products);
       setLoading(false);
     };
     loadProducts();
