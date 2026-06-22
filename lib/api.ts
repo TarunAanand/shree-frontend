@@ -57,6 +57,20 @@ export interface Product {
   price?: number;
 }
 
+export function mapBackendProduct(item: any): Product {
+  if (Array.isArray(item)) {
+    return {
+      id: String(item[0]),
+      name: item[1] || '',
+      brand: item[2] || '',
+      category: item[3] || '',
+      description: item[4] || '',
+      images: Array.isArray(item[5]) ? item[5] : [],
+    };
+  }
+  return item as Product;
+}
+
 export async function fetchProducts(): Promise<Product[]> {
   const url = `${API_BASE_URL}/api/products`;
   console.log('[API] fetchProducts', { url });
@@ -72,10 +86,14 @@ export async function fetchProducts(): Promise<Product[]> {
     if (!response.ok) throw new Error('Failed to fetch products');
 
     const data = await response.json();
-    console.log('[API] fetchProducts data', {
+    console.log('[API] fetchProducts data raw count', {
       count: Array.isArray(data) ? data.length : 0,
     });
-    return data;
+    
+    if (Array.isArray(data)) {
+      return data.map(mapBackendProduct);
+    }
+    return [];
   } catch (error) {
     console.error('[API] fetchProducts error', { url, error });
     return [];
@@ -100,17 +118,23 @@ export async function fetchProductById(id: string): Promise<Product | null> {
     if (!response.ok) throw new Error('Failed to fetch product');
 
     const data = await response.json();
-    // Backend returns an array from format_products(); unwrap first item
-    const product = Array.isArray(data) ? data[0] : data;
+    // Backend might return an array of arrays, or a single array, or an object
+    let rawProduct = data;
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      rawProduct = data[0];
+    } else if (Array.isArray(data) && typeof data[0] !== 'object' && !Array.isArray(data[0])) {
+      rawProduct = data;
+    }
+    
+    const product = mapBackendProduct(rawProduct);
 
     console.log('[API] fetchProductById data', {
       id,
       found: Boolean(product),
-      rawIsArray: Array.isArray(data),
       images: product?.images,
     });
 
-    return product ?? null;
+    return product;
   } catch (error) {
     console.error('[API] fetchProductById error', { id, url, error });
     return null;
