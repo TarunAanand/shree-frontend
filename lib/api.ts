@@ -1,6 +1,6 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 const IMAGE_BASE_URL =
-  process.env.NEXT_PUBLIC_IMAGE_BASE_URL || 'http://127.0.0.1:5000';
+  process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '';
 
 /** Normalize API/DB image paths to backend URLs the /images route can serve. */
 // export function normalizeProductImageUrl(img: string): string {

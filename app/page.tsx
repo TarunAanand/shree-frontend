@@ -43,8 +43,7 @@ export default function Home() {
           </h1>
 
           <p className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto text-balance leading-relaxed">
-            Discover our curated collection of premium products from top brands.
-            Shop with confidence and enjoy exceptional customer service.
+            Mobile Repair Tools and Equipment Store in chennai
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
