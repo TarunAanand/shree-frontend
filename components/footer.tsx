@@ -43,7 +43,7 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-bold mb-4">Contact</h3>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li>Email: chennai.shreemobile@gmail.com/li> 
+              <li>Email: chennai.shreemobile@gmail.com</li> 
 	      <li>Phone: +91 93810 48554</li>
               <li>Address: Mount road, Chennai, India</li>
             </ul>
