@@ -14,7 +14,7 @@ import {
   getUniqueBrands,
   getUniqueCategories,
   filterProducts,
-  normalizeProductImages,
+  // normalizeProductImages,
 } from '@/lib/api';
 
 export default function ProductsPage() {
@@ -33,7 +33,7 @@ export default function ProductsPage() {
 
         const products = await fetchProducts();
         
-        setAllProducts(products.map(normalizeProductImages));
+        setAllProducts(products);
       } catch (error) {
         console.error('Failed to load products:', error);
       } finally {
